@@ -94,9 +94,14 @@ const waUrl = `https://wa.me/628159988995?text=${waMessage}`;
             )}
 
             <div class="py-5 my-5 border-y border-stone-100 space-y-3 text-xs sm:text-sm text-stone-700">
-              <div class="flex items-center justify-between">
-                <span class="text-stone-500">Estimasi Selesai:</span>
-                <span class="font-bold text-stone-900">{product.estimatedDuration}</span>
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="text-stone-500">Estimasi Selesai:</span>
+                  <span class="font-bold text-stone-900">{product.estimatedDuration}</span>
+                </div>
+                <p class="text-[11px] text-stone-500 text-right mt-0.5">
+                  Hari kerja efektif setelah materi &amp; DP diterima
+                </p>
               </div>
               <div class="flex items-center justify-between">
                 <span class="text-stone-500">Hak Milik Kode:</span>
@@ -133,6 +138,17 @@ const waUrl = `https://wa.me/628159988995?text=${waMessage}`;
               </div>
             )}
           </div>
+
+          {product.roiNote && (
+            <div class="mt-4 bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-5">
+              <p class="text-xs font-bold text-emerald-900 mb-1">
+                {product.roiNote.title}
+              </p>
+              <p class="text-xs text-emerald-800/90 leading-relaxed">
+                {product.roiNote.description}
+              </p>
+            </div>
+          )}
         </div>
 
       </div>
