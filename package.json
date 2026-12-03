@@ -44,6 +44,5 @@
     "esbuild@0.28.1": true,
     "workerd@1.20261006.1": true,
     "workerd@1.20260911.1": true
-  },
-  "packageManager": "pnpm@12.23.0"
+  }
 }
