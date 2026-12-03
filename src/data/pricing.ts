@@ -121,6 +121,10 @@ export interface Product {
   };
   addons?: ProductAddon[];
   faq?: ProductFAQ[];
+  roiNote?: {
+    title: string;
+    description: string;
+  };
   popular?: boolean;
 }
 
@@ -402,7 +406,7 @@ export const products: Product[] = [
     category: 'website',
     categoryLabel: 'Website & Brand',
     badge: 'Ramah UMKM',
-    shortDescription: 'Website profil bisnis 1 halaman responsif, cepat diakses, dan langsung mengarahkan calon klien ke WhatsApp.',
+    shortDescription: 'Website profil bisnis 1 halaman berkecepatan tinggi dengan copywriting terarah, penataan katalog rapi, dan 100% aset milik Anda.',
     problem: [
       'Calon pelanggan ragu bertransaksi karena profil bisnis belum resmi atau sulit dicari di Google.',
       'Sosial media sering tenggelam dan sulit merangkum katalog serta legalitas bisnis dengan rapi.',
@@ -446,7 +450,11 @@ export const products: Product[] = [
       },
       {
         question: 'Berapa lama proses pengerjaannya?',
-        answer: 'Rata-rata 4-5 hari kerja setelah materi (identitas bisnis, foto produk/layanan, kontak) kami terima.',
+        answer: 'Rata-rata 4-5 hari kerja efektif setelah materi (identitas bisnis, foto produk/layanan, kontak) dan DP kami terima.',
+      },
+      {
+        question: 'Apa bedanya dengan jasa website template Rp 1,5–2 jutaan?',
+        answer: 'Paket ini sudah termasuk copywriting terstruktur untuk konversi, penataan katalog/layanan, skor performa tinggi, dan serah terima penuh kode sumber tanpa kunci platform atau biaya langganan tahunan.',
       },
     ],
   },
@@ -546,7 +554,11 @@ export const products: Product[] = [
         question: 'Bagaimana jika nanti saya mau menambah fitur kasir atau invoice pelanggan?',
         answer: 'Sangat bisa! Arsitektur kami modular. Anda cukup menambahkan modul Sales & Invoicing tanpa harus membongkar ulang sistem inventaris yang sudah berjalan.',
       }
-    ]
+    ],
+    roiNote: {
+      title: 'Perbandingan Biaya vs SaaS Bulanan',
+      description: 'Aplikasi SaaS stok/ERP umumnya Rp 300rb–400rb+ per bulan (sering naik per cabang atau per user). Dengan 1× investasi Rp 12,5–18,5jt, sistem menjadi aset penuh Anda dan rata-rata balik modal dalam ~2,5–3 tahun tanpa biaya lisensi per user selamanya.',
+    },
   },
   {
     slug: 'business-system-base',
@@ -589,7 +601,11 @@ export const products: Product[] = [
         question: 'Bagaimana cara menentukan modul apa saja yang saya butuhkan?',
         answer: 'Anda bisa mencoba fitur Konfigurator kami atau berkonsultasi gratis 1-on-1 dengan kami untuk memetakan alur bisnis Anda terlebih dahulu.',
       }
-    ]
+    ],
+    roiNote: {
+      title: 'Hemat Jangka Panjang Tanpa Biaya Per-User',
+      description: 'Mulai dari Base Rp 5,5jt + modul sesuai alur kerja (Rp 1,5–3,5jt/modul). Dibanding SaaS yang menagih Rp 100rb–300rb/user tiap bulan, biaya Anda tidak ikut membengkak saat tim atau cabang bertambah.',
+    },
   },
   {
     slug: 'custom-engineering',
