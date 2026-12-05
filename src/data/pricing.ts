@@ -138,6 +138,7 @@ export interface ModuleItem {
   estimatedCost: number;
   priceFormatted: string;
   priceCompact?: string;
+  priceRange?: string;
   features: string[];
   recommendedFor?: string[];
 }
@@ -591,7 +592,7 @@ export const products: Product[] = [
     startingPrice: BASE_SYSTEM_PRICE,
     priceFormatted: 'Base ' + formatRupiah(BASE_SYSTEM_PRICE),
     priceCompact: 'Base ' + formatCompactJt(BASE_SYSTEM_PRICE),
-    priceSubtext: '+ modul pilihan (mulai Rp 1,5M - 3,5M)',
+    priceSubtext: '+ modul pilihan (mulai Rp 1,5jt - 3,5jt)',
     estimatedDuration: '7-14 hari kerja',
     addons: [
       { id: 'wa-gateway', name: 'Integrasi WhatsApp Notifikasi Otomatis', price: 2500000, priceFormatted: 'Rp 2.500.000', description: 'Kirim notifikasi otomatis ke WA customer saat invoice terbit atau status order berubah.' }
@@ -674,6 +675,7 @@ export const modules: ModuleItem[] = [
     estimatedCost: 3_500_000,
     priceFormatted: formatRupiah(3_500_000),
     priceCompact: formatCompactJt(3_500_000),
+    priceRange: formatCompactRange(3_500_000, 5_000_000),
     features: ['Master SKU & varian', 'Buku besar mutasi masuk/keluar', 'Peringatan stok menipis otomatis', 'Laporan nilai aset gudang realtime']
   },
   {
@@ -698,6 +700,7 @@ export const modules: ModuleItem[] = [
     estimatedCost: 3_500_000,
     priceFormatted: formatRupiah(3_500_000),
     priceCompact: formatCompactJt(3_500_000),
+    priceRange: formatCompactRange(3_500_000, 5_000_000),
     features: ['Generate invoice PDF resmi siap kirim WA', 'Pelacakan status pembayaran (Lunas / Tempo)', 'Pembayaran bertahap (Down Payment / Termin)', 'Penomoran atomik anti-race condition']
   },
   {
@@ -710,7 +713,21 @@ export const modules: ModuleItem[] = [
     estimatedCost: 4_500_000,
     priceFormatted: formatRupiah(4_500_000),
     priceCompact: formatCompactJt(4_500_000),
+    priceRange: formatCompactRange(4_500_000, 6_500_000),
     features: ['Kalender slot reservasi interaktif', 'Swimlane kalender alokasi staf / teknisi', 'Status kedatangan pelanggan', 'Integrasi konfirmasi WA otomatis']
+  },
+  {
+    id: 'work-orders',
+    name: 'Work Orders (SPK) & Tracking Teknisi',
+    category: 'sales',
+    categoryLabel: 'Operasional',
+    description: 'Surat Perintah Kerja (SPK), Kanban stall mekanik/teknisi, dan checklist inspeksi fisik multi-kategori.',
+    businessImpact: 'Menghilangkan antrean servis yang tercecer dan memantau progres pekerjaan teknisi secara real-time.',
+    estimatedCost: 5_000_000,
+    priceFormatted: formatRupiah(5_000_000),
+    priceCompact: formatCompactJt(5_000_000),
+    priceRange: formatCompactRange(5_000_000, 7_500_000),
+    features: ['Penerbitan Surat Perintah Kerja (SPK) digital', 'Kanban stall mekanik / teknisi', 'Checklist inspeksi fisik & riwayat servis unit', 'Integrasi pemakaian sparepart & invoice']
   },
   {
     id: 'reporting',
@@ -746,6 +763,7 @@ export const modules: ModuleItem[] = [
     estimatedCost: 2_500_000,
     priceFormatted: formatRupiah(2_500_000),
     priceCompact: formatCompactJt(2_500_000),
+    priceRange: formatCompactRange(2_500_000, 4_000_000),
     features: ['Template pesan dinamis dengan nama pelanggan', 'Notifikasi status order real-time', 'Kirim nota/invoice PDF via webhook WA resmi']
   },
   {
@@ -786,7 +804,7 @@ export const solutionPacks: SolutionPack[] = [
     sector: 'Bengkel Otomotif, Servis Elektronik, Field Tech',
     description: 'Surat Perintah Kerja (SPK), stok sparepart onderdil, dan tracking penugasan teknisi dalam satu layar.',
     painPoints: ['Riwayat servis pelanggan lupa dicatat', 'Stok sparepart mahal rawan hilang', 'Staf bingung pembagian antrean servis'],
-    recommendedModules: ['customer', 'inventory', 'sales', 'invoice', 'reporting'],
+    recommendedModules: ['customer', 'inventory', 'sales', 'work-orders', 'invoice', 'reporting'],
     priceMin: 22_000_000,
     priceMax: 35_000_000,
     estimatedPriceRange: formatRupiah(22_000_000) + ' - ' + formatRupiah(35_000_000),
@@ -800,10 +818,10 @@ export const solutionPacks: SolutionPack[] = [
     description: 'Atur jadwal reservasi pelanggan tanpa tabrakan jadwal, kelola komisi terapis, dan rawat loyalitas member setia.',
     painPoints: ['Jadwal booking sering bentrok', 'Sulit hitung komisi pengerjaan terapis', 'Pelanggan lupa jadwal reservasi'],
     recommendedModules: ['booking', 'customer', 'membership', 'sales', 'wa-notification'],
-    priceMin: 14_500_000,
+    priceMin: 12_500_000,
     priceMax: 18_500_000,
-    estimatedPriceRange: formatRupiah(14_500_000) + ' - ' + formatRupiah(18_500_000),
-    priceCompact: formatCompactRange(14_500_000, 18_500_000),
+    estimatedPriceRange: formatRupiah(12_500_000) + ' - ' + formatRupiah(18_500_000),
+    priceCompact: formatCompactRange(12_500_000, 18_500_000),
     estimatedDuration: '7-14 hari kerja'
   },
   {
