@@ -3,58 +3,43 @@ slug: "cloud-migration-made-simple"
 category: "Cloud"
 title: "Cloud Migration Made Simple"
 titleId: "Migrasi Cloud yang Mudah"
-excerpt: "A practical guide to moving your business infrastructure to the cloud without downtime or complexity."
-excerptId: "Panduan praktis memindahkan infrastruktur bisnis Anda ke cloud tanpa downtime atau kerumitan."
+excerpt: "A practical way to assess, test, and plan a cloud migration—including how to roll back if something goes wrong."
+excerptId: "Panduan menilai kebutuhan, menguji migrasi, dan menyiapkan rollback sebelum sistem dipindahkan ke cloud."
 date: "3 Apr 2026"
 readTime: "5 min read"
 author: "Akordium Lab Team"
 image: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=600&auto=format&fit=crop&q=80"
 ---
 
-## Mengapa Migrasi ke Cloud Penting
+Cloud bukan tujuan akhir, dan pindah ke sana tidak otomatis membuat aplikasi lebih cepat, lebih murah, atau lebih aman. Kadang yang dibutuhkan justru perbaikan konfigurasi atau kapasitas di tempat yang sekarang.
 
-Migrasi ke cloud bukan sekadar tren teknologi — ini adalah keharusan untuk bisnis yang ingin bersaing di era digital. Berdasarkan pengalaman kami memigrasi sistem legacy ke Go dengan PostgreSQL di Bank Mega, kami menyaksikan peningkatan 4x throughput dan pengurangan biaya operasional hingga 60%.
+Sebelum memilih layanan cloud, jawab dulu satu pertanyaan: masalah apa yang ingin dibereskan? Misalnya, server sulit ditambah kapasitasnya, pemulihan setelah gangguan terlalu lama, atau tim ingin mengurangi pekerjaan mengurus perangkat fisik. Jawaban itu akan membantu menentukan apakah migrasi memang perlu.
 
-## Roadmap Migrasi 5 Langkah
+## Mulai dari inventaris, bukan pilihan vendor
 
-### 1. Audit Infrastruktur yang Ada
+Catat aplikasi dan database yang akan ikut pindah, siapa yang bertanggung jawab atas masing-masing, serta layanan lain yang mereka butuhkan. Periksa juga:
 
-- Inventarisasi semua aplikasi dan database
-- Identifikasi dependency dan integrasi kritis
-- Evaluasi load pattern untuk sizing yang tepat
+- berapa banyak data yang perlu dipindahkan dan berapa lama layanan boleh berhenti;
+- siapa yang boleh mengakses data dan dari mana;
+- bagaimana aplikasi berperilaku saat beban naik;
+- berapa biaya infrastruktur, lisensi, jaringan, dan waktu tim saat ini.
 
-### 2. Pilih Arsitektur Target
+Kalau belum punya angka dasar, ukur lebih dulu. Tanpa baseline, sulit membedakan perbaikan nyata dari perasaan bahwa sistem "terasa lebih cepat".
 
-Kami merekomendasikan pendekatan **lift-and-shift** untuk aplikasi kritis, diikuti **re-architect** bertahap:
+## Pilih cara pindah sesuai risikonya
 
-- Database MySQL → PostgreSQL (lebih stabil untuk workload Indonesia)
-- PHP Legacy → Go (concurrent processing, resource efficiency)
-- Monolith → Microservice (independent scaling)
+Untuk aplikasi yang masih berjalan baik dan kompatibel dengan lingkungan baru, memindahkannya tanpa banyak perubahan bisa menjadi langkah awal. Cara ini biasanya lebih sederhana, tetapi tidak menyelesaikan masalah desain yang sudah ada.
 
-### 3. Setup Environment di Cloud
+Mengubah database, bahasa pemrograman, atau membagi monolith menjadi microservice adalah pekerjaan lain. Perubahan seperti itu bisa masuk akal, tetapi menggabungkannya dengan perpindahan infrastruktur membuat penyebab masalah lebih sulit dilacak. Pisahkan keputusan-keputusan tersebut bila memungkinkan.
 
-- Gunakan container (Docker) untuk konsistensi deployment
-- Implementasikan CI/CD otomatis untuk rollback cepat
-- Setup monitoring dengan Prometheus + Grafana
+## Uji jalur pemulihan sebelum cutover
 
-### 4. Migrasi Data dan Testing
+Siapkan lingkungan uji yang cukup mirip dengan produksi. Uji alur penting, akses, integrasi, dan beban yang mewakili pemakaian sebenarnya. Pastikan backup bisa dipulihkan—file backup saja belum membuktikan bahwa pemulihan akan berhasil.
 
-- Gunakan pg_dump untuk backup PostgreSQL
-- Implementasikan blue-green deployment
-- Lakukan load testing dengan k6 atau Vegeta
+Sebelum cutover, tentukan siapa yang mengambil keputusan, bagaimana memeriksa layanan, dan langkah untuk kembali ke sistem lama jika pemeriksaan gagal. Uji rencana itu; jangan menunggu insiden pertama untuk mencari tahu apakah prosedurnya bisa dijalankan.
 
-### 5. Cutover dan Optimasi
+Setelah pindah, bandingkan biaya dan metrik layanan dengan baseline awal. Jika masalah yang menjadi alasan migrasi belum berubah, pekerjaan berikutnya sebaiknya dimulai dari penyebabnya, bukan dengan menambah layanan cloud baru.
 
-- Monitor performa 24/7 selama 2 minggu pertama
-- Optimasi query dengan EXPLAIN ANALYZE
-- Skalakan horizontal berdasarkan usage pattern
+## Kapan perlu berdiskusi?
 
-## Studi Kasus: Bank Mega
-
-Sistem legacy PHP dengan MySQL di Bank Mega kami migrasikan ke Go dengan PostgreSQL di AWS. Hasil:
-
-- Throughput: 8k TPS → 32k TPS (+300%)
-- Response time: 2.4s → 0.3s (-87%)
-- Biaya operasional: turun 60% dengan auto-scaling
-
-> Migrasi bukan tentang teknologi — tapi tentang mengurangi risiko bisnis Anda.
+Kalau rencana migrasi menyentuh banyak integrasi atau data penting, tinjauan teknis sebelum cutover bisa membantu menemukan risiko yang terlewat.

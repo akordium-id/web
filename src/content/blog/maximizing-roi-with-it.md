@@ -3,70 +3,42 @@ slug: "maximizing-roi-with-it"
 category: "ROI"
 title: "Maximizing ROI with IT"
 titleId: "Memaksimalkan ROI dengan IT"
-excerpt: "How strategic technology investment delivers measurable returns, reduces operational costs, and accelerates growth."
-excerptId: "Bagaimana investasi teknologi strategis memberikan hasil terukur, mengurangi biaya operasional, dan mempercepat pertumbuhan."
+excerpt: "A practical way to compare a technology project's cost with the time, risk, and operating changes it may deliver."
+excerptId: "Cara membandingkan biaya proyek teknologi dengan perubahan waktu kerja, risiko, dan operasional yang ingin dicapai."
 date: "5 Mar 2026"
 readTime: "7 min read"
 author: "Akordium Lab Team"
 image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&auto=format&fit=crop&q=80"
 ---
 
-## IT Investment dengan ROI Terukur
+Membeli atau membangun software tidak otomatis menghasilkan penghematan. Sebelum menyetujui proyek, cari tahu biaya dan pekerjaan apa yang ingin berubah—lalu tentukan cara mengukurnya.
 
-Pengalaman migrasi MIS-APAR dari CodeIgniter 3 ke Go dengan PostgreSQL menunjukkan ROI konkret dalam 6 bulan pertama.
+## Buat baseline yang bisa dibandingkan
 
-## Framework ROI 4 Langkah
+Catat bagaimana proses berjalan sekarang. Misalnya: berapa jam yang dihabiskan untuk membuat laporan, berapa sering data harus diperbaiki, atau berapa lama pekerjaan menunggu persetujuan. Pilih ukuran yang berhubungan langsung dengan masalah yang ingin diselesaikan.
 
-### 1. Baseline Performance
+Jangan hanya menghitung biaya server. Masukkan biaya lisensi, implementasi, migrasi data, pelatihan, dukungan, dan waktu staf yang akan terlibat. Jika ada biaya yang belum diketahui, tulis sebagai asumsi—jangan perlakukan sebagai angka pasti.
 
-Sebelum migrasi MIS-APAR:
+## Hitung manfaat yang benar-benar relevan
 
-- Server: 2xCPU, 4GB RAM untuk 500 user aktif
-- Response time: 3-5 detik
-- Downtime: 2x/bulan rata-rata
+Manfaat bisa berupa waktu kerja yang berkurang, kesalahan yang lebih sedikit, atau risiko operasional yang lebih mudah dikendalikan. Beri nilai rupiah hanya jika ada dasar yang bisa dijelaskan, misalnya biaya tenaga kerja atau biaya koreksi yang memang tercatat.
 
-### 2. Set Target Metrics
+Rumus sederhana untuk melihat ROI:
 
-Target setelah migrasi:
+```text
+ROI = (manfaat terukur - total biaya) / total biaya × 100%
+```
 
-- Resource: 1xCPU, 2GB RAM (50% lebih sedikit)
-- Response time: < 1 detik
-- Uptime: 99.5%
+Rumus tersebut tidak membuat perkiraan menjadi fakta. Tunjukkan periode perhitungan, biaya yang masuk, dan asumsi yang digunakan. Untuk keputusan jangka pendek, waktu balik modal juga bisa lebih mudah dipahami:
 
-### 3. Eksekusi dengan Metode
+```text
+waktu balik modal = biaya awal / manfaat bersih per periode
+```
 
-Kami pakai pendekatan **Strangler Fig Pattern**:
+Jika manfaat bersih belum bisa diperkirakan dengan masuk akal, itu tanda bahwa proyek perlu diuji lebih kecil dulu—bukan alasan untuk membuat angka yang lebih meyakinkan.
 
-- Buat API layer baru di Go
-- Migrasi modul per modul
-- Redirect traffic secara bertahap
+## Uji sebelum memperluas
 
-### 4. Ukur dan Optimasi
+Pilih satu proses dan jalankan perubahan pada lingkup terbatas. Bandingkan baseline dengan hasil setelah tim terbiasa menggunakan sistem, lalu tanyakan apakah ada pekerjaan baru yang muncul, seperti input ganda atau pengecekan manual.
 
-## Hasil Konkret: MIS-APAR
-
-<table>
-  <thead>
-    <tr><th>Metric</th><th>Sebelum</th><th>Sesudah</th><th>Perubahan</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Server Cost</td><td>$80/bulan</td><td>$40/bulan</td><td>-50%</td></tr>
-    <tr><td>Response Time</td><td>4.2s</td><td>0.4s</td><td>-90%</td></tr>
-    <tr><td>Throughput</td><td>200 req/min</td><td>1200 req/min</td><td>+500%</td></tr>
-    <tr><td>Bug Reports</td><td>15/bulan</td><td>2/bulan</td><td>-87%</td></tr>
-  </tbody>
-</table>
-
-ROI dihitung: Rp 120jt penghematan tahunan vs biaya migrasi Rp 80jt = break-even 8 bulan.
-
-## Formula ROI IT
-
-ROI = (Penghematan Tahunan - Biaya Migrasi) / Biaya Migrasi × 100%
-
-Tidak ada penggunaan framework mahal. Kami fokus pada:
-
-- Go untuk efisiensi resource
-- PostgreSQL untuk performa query
-- Docker untuk deployment yang konsisten
-
-> Setiap baris kode Go yang ditulis adalah penghematan biaya server yang akan datang.
+Baru setelah itu putuskan apakah perubahan layak diterapkan lebih luas. Biaya teknologi memang penting, tetapi manfaat bagi orang yang menjalankan proses sehari-hari juga perlu terlihat.

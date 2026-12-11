@@ -3,47 +3,32 @@ slug: "it-strategies-that-scale"
 category: "Strategy"
 title: "IT Strategies That Scale"
 titleId: "Strategi IT yang Skalabel"
-excerpt: "The right software architecture, combined with proper planning, lets your systems grow alongside your business."
-excerptId: "Arsitektur software yang tepat, dikombinasikan dengan perencanaan yang baik, membuat sistem Anda tumbuh bersama bisnis."
+excerpt: "How to find the limits in your current system before deciding what to scale."
+excerptId: "Cara menemukan batas sistem sebelum memutuskan bagian mana yang perlu diskalakan."
 date: "27 Mar 2026"
 readTime: "6 min read"
 author: "Akordium Lab Team"
 image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&auto=format&fit=crop&q=80"
 ---
 
-## Prinsip Skalabilitas yang Terbukti
+Sistem yang tumbuh tidak selalu perlu ditulis ulang. Sebelum memilih database baru, menambah server, atau memecah aplikasi, cari tahu bagian mana yang benar-benar menjadi batasnya.
 
-Skalabilitas bukan tentang menambah server — tapi tentang arsitektur yang tepat. Berikut 5 prinsip dari pengalaman membangun sistem di Orin GPS yang mengolah 3TB data per bulan.
+Mulailah dari gejala yang bisa diukur: endpoint mana yang melambat, kapan itu terjadi, dan apakah masalahnya muncul saat jumlah pengguna, data, atau pekerjaan latar belakang meningkat. Catatan waktu respons saja belum cukup. Periksa juga query, penggunaan CPU dan memori, koneksi database, antrean, serta log saat masalah terjadi.
 
-## Arsitektur Database yang Skalabel
+## Jika data menjadi bottleneck
 
-### TimescaleDB untuk Time-Series
+Untuk data lokasi atau transaksi yang terus bertambah, periksa pola baca dan tulis, ukuran tabel dan indeks, serta berapa lama data perlu disimpan. Partisi, ringkasan berkala, atau kebijakan retensi dapat membantu pada kasus tertentu. Database time-series seperti TimescaleDB juga bisa dipertimbangkan bila fitur dan pola query-nya sesuai.
 
-GPS tracking menghasilkan data time-series yang besar. Kami memigrasi dari MySQL ke PostgreSQL + TimescaleDB:
+Tidak ada angka kompresi atau percepatan yang berlaku untuk semua sistem. Hasilnya bergantung pada bentuk data, konfigurasi, perangkat keras, dan query yang dijalankan. Ukur dengan sampel yang mewakili data sendiri sebelum memutuskan.
 
-- Compression otomatis mengurangi storage 90%
-- Query time-series 5-10x lebih cepat
-- Retensi data terkelola otomatis
+## Jika koneksi atau aplikasi yang menjadi batas
 
-### Connection Pooling
+Banyak koneksi database yang dibuka sekaligus bisa membebani database. Connection pooler seperti PgBouncer dapat membantu mengelola koneksi, tetapi perlu disesuaikan dengan pola aplikasi dan batas koneksi yang tersedia.
 
-Gunakan pgBouncer untuk mengatur koneksi database — terutama penting di Indonesia dengan jaringan yang latency-nya tinggi.
+Begitu juga dengan bahasa dan arsitektur aplikasi. Go menyediakan goroutine untuk pekerjaan konkuren, tetapi mengganti bahasa tidak otomatis memperbaiki query yang lambat atau desain yang boros. Microservice dapat memberi batas skala yang lebih jelas, namun menambah operasi, jaringan, dan cara baru untuk gagal. Mulailah dengan perubahan yang paling kecil dan bisa diukur.
 
-## Microservice dengan Go
+## Ubah satu hal, lalu ukur lagi
 
-Keuntungan Go untuk microservice:
+Sebelum mengubah sistem, simpan baseline dan tentukan metrik keberhasilan. Lakukan perubahan pada lingkungan uji, jalankan beban yang relevan, dan bandingkan hasilnya. Jika performa membaik tetapi biaya operasi atau kompleksitas naik tajam, catat trade-off itu juga.
 
-- Memory footprint kecil (50MB vs 500MB untuk Java)
-- Concurrent processing dengan goroutine
-- Build time < 5 detik
-
-## Studi Kasus: Orin GPS
-
-Platform GPS kami menangani 10k+ device aktif dengan 5 detik interval. Arsitektur:
-
-- Load balancer → Go microservice (3 instance)
-- PostgreSQL + TimescaleDB di server terpisah
-- Redis untuk caching lokasi terbaru
-- WebSocket untuk real-time update
-
-Hasilnya: 99.9% uptime, latency < 100ms bahkan di koneksi 4G.
+Skalabilitas bukan satu pilihan arsitektur yang berlaku untuk semua tim. Yang penting adalah mengetahui batas sistem saat ini, menguji penyebabnya, lalu memilih perubahan yang sepadan dengan masalahnya.

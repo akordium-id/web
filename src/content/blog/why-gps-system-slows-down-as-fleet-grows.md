@@ -3,51 +3,51 @@ slug: "why-gps-system-slows-down-as-fleet-grows"
 category: "Strategy"
 title: "Why Your GPS System Slows Down as Your Fleet Grows"
 titleId: "Mengapa Sistem GPS Melambat saat Armada Bertambah"
-excerpt: "Fleet tracking that was fast at 50 vehicles often crawls at 300. The cause is rarely the server — it is how location data grows and gets stored."
-excerptId: "Sistem pelacakan yang lancar di 50 kendaraan sering melambat di 300. Penyebabnya jarang sekadar server — melainkan cara data lokasi tumbuh dan disimpan."
+excerpt: "When fleet tracking slows down, location-data volume may be one cause—but not the only one. Here's where to start investigating."
+excerptId: "Saat sistem pelacakan melambat, volume data lokasi bisa menjadi salah satu penyebab—tetapi bukan satu-satunya. Ini yang perlu diperiksa."
 date: "13 Sep 2026"
 readTime: "5 min read"
 author: "Akordium Lab Team"
 image: "https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?w=600&auto=format&fit=crop&q=80"
 ---
 
-## Skenario yang Familiar
+## Kalau sistem mulai lambat
 
-Bulan-bulan pertama, semuanya lancar. Dashboard terbuka cepat, riwayat rute muncul dalam hitungan detik, laporan bulanan selesai dalam semenit. Lalu armada bertambah — dari 50 kendaraan jadi 150, lalu 300 — dan pelan-pelan semuanya berubah: halaman riwayat berputar lama, laporan mingguan makan waktu puluhan menit, dan perangkat tiba-tiba sering terlihat "offline" padahal sinyalnya bagus.
+Dashboard yang melambat saat armada bertambah memang bisa berkaitan dengan data lokasi yang makin banyak. Tapi itu bukan satu-satunya kemungkinan. Query yang berubah, koneksi database yang habis, perangkat yang mengirim ulang data, atau satu layanan yang tertinggal juga bisa menghasilkan gejala serupa.
 
-Kalau Anda mengalami pola ini, Anda tidak sendirian — dan yang mengejutkan: masalahnya hampir tidak pernah di server.
+Karena itu, jangan langsung menyimpulkan bahwa server atau database perlu diganti. Catat halaman atau proses yang lambat, kapan masalah muncul, dan apakah keterlambatannya terjadi pada semua pengguna atau hanya laporan tertentu. Data seperti itu membantu membedakan bottleneck penyimpanan dari masalah di bagian lain.
 
 ## Akar Masalahnya: Data yang Tumbuh Setiap Detik
 
 Setiap kendaraan mengirimkan posisinya setiap 5–30 detik, sepanjang hari, tanpa henti. Hitungannya sederhana:
 
-> 300 kendaraan × posisi tiap 10 detik = **2,6 juta titik data per hari** — dan 1 miliar dalam setahun.
+> Sebagai ilustrasi: 300 kendaraan yang mengirim satu posisi setiap 10 detik menghasilkan sekitar 2,59 juta titik per hari, jika semuanya mengirim tanpa putus. Volume nyata bergantung pada interval, koneksi, dan cara sistem menangani data duplikat atau terlambat.
 
-Sistem pelacakan biasanya dirancang dan diuji saat armadanya kecil — hari ketika datanya masih sedikit. Masalahnya, data lokasi tidak tumbuh mengikuti jumlah kendaraan saja; ia menumpuk setiap hari **selamanya**. Tabel yang ringan di bulan pertama menjadi raksasa di tahun kedua, dan setiap laporan "sepele" seperti rekap perjalanan seminggu kini harus menyapu ratusan juta baris.
+Titik lokasi akan terus bertambah selama sistem menyimpannya. Namun, tabel besar tidak otomatis berarti query lambat: indeks, rentang waktu yang diminta, desain query, dan strategi retensi ikut menentukan. Yang perlu dicari adalah pekerjaan mana yang membaca data terlalu banyak atau terlalu sering.
 
 ## Kenapa Sekadar Menambah Server Tidak Menyelesaikan
 
-Insting pertama kebanyakan tim IT: tambah RAM, upgrade server, atau tambah instance. Kadang membantu sesaat — lalu lambat lagi. Karena hambatannya bukan kekurangan tenaga komputasi, melainkan **cara data disimpan dan diringkas**:
+Menambah kapasitas bisa membantu jika sumber masalahnya memang kekurangan resource. Sebelum melakukannya, lihat metrik aplikasi dan database saat kelambatan terjadi. Jika beban CPU tinggi, koneksi penuh, atau query tertentu lama, masing-masing membutuhkan penanganan yang berbeda:
 
-- Menyimpan jutaan titik per hari di tabel database biasa membuat setiap rekapitulasi dihitung dari nol setiap kali diminta
-- Data lama dan data baru diperlakukan sama padahal kebutuhannya beda: data segar untuk operasional, data lama untuk laporan
-- Tidak ada strategi otomatis untuk memadatkan dan memensiunkan data yang sudah tua
+- Laporan memindai rentang waktu yang terlalu lebar atau mengulang perhitungan yang sama
+- Data operasional dan arsip memiliki kebutuhan baca yang berbeda
+- Retensi data tidak jelas, sehingga data disimpan lebih lama dari kebutuhan
 
 ## Tiga Tanda Sistem Anda Menabrak Batas Ini
 
-1. **Laporan makin lambat seiring waktu** — bukan karena pengguna bertambah, tapi karena data yang disapu makin panjang
+1. **Laporan makin lambat seiring waktu** — periksa rentang tanggal, query, dan jumlah baris yang dibaca
 2. **Riwayat rute adalah halaman paling lambat** — halaman ini menyentuh data terbanyak
-3. **Perangkat sering "offline" di jam sibuk** — server yang kewalahan memproses data membuat laporan device terlambat diperbarui, bukan sinyalnya yang hilang
+3. **Perangkat terlihat "offline" di jam sibuk** — cocokkan waktu pesan terakhir dari perangkat dengan waktu data masuk dan waktu dashboard memperbaruinya
 
 ## Solusinya: Arsitektur yang Dirancang untuk Data Time-Series
 
-Sistem pelacakan armada yang sehat mengandalkan tiga hal — dan semuanya sudah teknologi matang, bukan eksperimen:
+Jika pengukuran menunjukkan pekerjaan penyimpanan data yang menjadi bottleneck, beberapa pilihan yang bisa diuji:
 
-- **Database khusus time-series** (PostgreSQL + TimescaleDB): data dipotong otomatis per periode, query menyentuh hanya data yang relevan
-- **Ringkasan yang dihitung di belakang layar** (continuous aggregates): laporan per jam/per hari sudah siap sebelum diminta — bukan dihitung ulang tiap kali dibuka
-- **Kompresi dan retensi otomatis**: data lama memadat hingga 90% lebih kecil dan pensiun sesuai kebijakan, tanpa ritual manual
+- **Partisi atau penyimpanan time-series**: dapat membantu mengelola rentang data dan retensi, tetapi hasil query tetap perlu diukur.
+- **Ringkasan berkala**: cocok untuk laporan yang berulang; perhitungkan jeda pembaruan dan cara mengoreksi data terlambat.
+- **Kebijakan retensi**: simpan data sesuai kebutuhan operasional dan aturan yang berlaku, bukan tanpa batas secara default.
 
-Kami tahu karena pernah mengerjakannya: migrasi sistem pelacakan produksi dari arsitektur lama ke desain seperti di atas — ratusan endpoint dipindahkan tanpa menghentikan operasional — dan laporan yang tadinya memakan waktu **menit menjadi detik**.
+Pilihan seperti PostgreSQL dengan TimescaleDB bisa masuk akal untuk sebagian beban kerja, tetapi bukan satu-satunya jalan. Uji query yang sama dengan data dan rentang waktu yang mewakili sistem Anda sebelum memutuskan.
 
 ## Mau Bedah Teknisnya?
 
@@ -55,4 +55,4 @@ Pembahasan teknis lengkap — dari cara perangkat mengirim data hingga cara meny
 
 ## Kalau Sistem Anda Sedang di Titik Itu
 
-Gejala di atas didiagnosis paling cepat lewat audit arsitektur: ke mana data mengalir, di mana ia menyempit, dan perbaikan mana yang memberi dampak terbesar sebelum armada Anda bertambah lagi. [Hubungi kami untuk diskusi pertama — tanpa biaya konsultasi](/contact).
+Jika belum jelas bagian mana yang menjadi bottleneck, mulai dengan menelusuri satu alur dari perangkat sampai laporan: kapan data dikirim, diterima, disimpan, lalu dibaca. [Hubungi Akordium Lab](/contact) bila Anda ingin membahas alur sistem yang sedang digunakan.
