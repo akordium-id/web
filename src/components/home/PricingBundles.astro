@@ -5,180 +5,215 @@ import { verticalBundles } from "../../data/ratecard";
 const homepageBundles = verticalBundles.slice(0, 3);
 ---
 
-<section id="pricing" class="py-24 md:py-32 bg-paper border-t border-line">
-  <div class="max-w-[1120px] mx-auto px-6 sm:px-8">
+<section id="pricing" class="py-24 sm:py-32 bg-stone-50 border-t border-stone-200/80">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <!-- Header -->
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-      <div class="max-w-[62ch]">
-        <div class="font-mono text-xs uppercase tracking-widest text-muted mb-3">
-          Paket &amp; Biaya &middot; 100% Hak Milik &middot; Tanpa Langganan Bulanan
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-100 text-primary-950 text-xs font-semibold uppercase tracking-wider mb-4 border border-primary-200">
+          Paket & Biaya
         </div>
-        <h2 class="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-ink tracking-[-0.02em] leading-[1.1]">
-          Bayar sekali, sistem jadi milik Anda sepenuhnya.
+        <h2 class="font-sans text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight leading-tight">
+          Investasi Terukur. <br class="hidden sm:inline" />
+          <span class="text-primary-900 font-bold">Bayar Sekali, 100% Hak Milik Anda.</span>
         </h2>
-        <p class="mt-4 text-base text-muted leading-relaxed">
-          Pilih paket sesuai kebutuhan usaha. Biaya jelas di awal, tanpa langganan bulanan per-user, dan bisa dipakai jauh lebih cepat dibanding membangun dari nol.
+        <p class="mt-4 text-base sm:text-lg text-stone-600 leading-relaxed">
+          Pilih paket sesuai kebutuhan bisnis. Investasi transparan, tanpa biaya langganan bulanan per-user, dan siap pakai jauh lebih cepat dibanding bangun dari nol.
         </p>
       </div>
 
       <div class="shrink-0">
         <a
           href="/catalog#paket-a-e"
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-[3px] bg-surface border border-line hover:border-ink text-xs font-mono font-medium text-ink transition-colors"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-stone-300 hover:border-primary-900 hover:bg-stone-50 text-xs font-bold text-stone-800 transition-all shadow-xs"
         >
-          <span>Lihat Paket A–E Lengkap</span>
-          <span aria-hidden="true">&rarr;</span>
+          <span>Buka Katalog Lengkap (Paket A–E)</span>
+          <svg class="w-4 h-4 text-accent-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
         </a>
       </div>
     </div>
 
-    <!-- 3 Bundles Grid (A, B, C) - Nota / Ledger Style -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+    <!-- 3 Bundles Grid (A, B, C) - Clean & Compact Modern Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
       {homepageBundles.map((bundle) => {
         const isPopular = bundle.popular;
         return (
-          <article
+          <div
             class:list={[
-              "relative bg-surface rounded-[4px] p-6 sm:p-7 flex flex-col justify-between border",
-              isPopular ? "border-ink" : "border-line"
+              "relative rounded-2xl flex flex-col justify-between transition-all duration-300",
+              isPopular
+                ? "bg-white border-2 border-accent-600 shadow-xl shadow-accent-600/10 p-7 md:-translate-y-2"
+                : "bg-white border border-stone-200/90 hover:border-stone-300 shadow-xs p-6"
             ]}
           >
             {isPopular && (
-              <div
-                aria-label="Paling Populer"
-                class="absolute top-4 right-4 -rotate-6 border-2 border-stamp text-stamp font-mono text-[10px] font-semibold uppercase tracking-widest px-2 py-0.5 rounded-[2px] pointer-events-none"
-              >
-                Paling Populer
+              <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-0.5 rounded-full bg-accent-600 text-white text-[10px] font-bold uppercase tracking-wider shadow-sm">
+                Paling Direkomendasikan
               </div>
             )}
 
             <div>
-              <!-- Receipt Header -->
-              <div class="pb-4 border-b border-dashed border-line">
-                <div class="font-mono text-[11px] uppercase tracking-wider text-muted mb-1.5">
+              <!-- Top Row: Badge & Duration -->
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class:list={[
+                  "text-[10px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-md",
+                  isPopular ? "bg-accent-50 text-accent-700 border border-accent-200/60" : "bg-stone-100 text-stone-700"
+                ]}>
                   {bundle.badge}
-                </div>
-                <h3 class="font-display text-xl font-semibold text-ink leading-snug pr-24">
-                  {bundle.name}
-                </h3>
+                </span>
+                <span class="text-xs text-stone-500 font-medium">
+                  {bundle.duration}
+                </span>
               </div>
 
-              <!-- Price & Ledger Rows -->
-              <dl class="py-4 border-b border-dashed border-line space-y-2 text-xs">
-                <div class="flex items-baseline justify-between gap-4">
-                  <dt class="font-mono uppercase tracking-wider text-muted">Investasi</dt>
-                  <dd class="font-mono text-xl sm:text-2xl font-semibold text-ink text-right tabular-nums">
-                    {bundle.priceCompact}
-                  </dd>
+              <!-- Bundle Name -->
+              <h3 class="font-sans text-xl font-bold text-stone-900 leading-snug">
+                {bundle.name}
+              </h3>
+
+              <!-- Price Box: Ringkas & Modern ("Rp 5,5jt – 8,5jt") -->
+              <div class="mt-4 pt-4 border-t border-stone-100">
+                <div class="text-[10px] font-semibold text-stone-400 uppercase tracking-wider">
+                  Investasi One-Off
                 </div>
-                <div class="flex items-baseline justify-between gap-4">
-                  <dt class="font-mono text-muted">Estimasi selesai</dt>
-                  <dd class="font-mono text-ink text-right tabular-nums">{bundle.duration}</dd>
+                <div class="mt-1 text-2xl lg:text-3xl font-extrabold text-stone-950 font-sans tracking-tight">
+                  {bundle.priceCompact}
                 </div>
+                <!-- SLA: Ringkas di bawah harga -->
                 {bundle.slaCompact && (
-                  <div class="flex items-baseline justify-between gap-4">
-                    <dt class="font-mono text-muted">Pendampingan</dt>
-                    <dd class="font-mono text-ink text-right">{bundle.slaCompact}</dd>
+                  <div class="mt-1.5 text-xs text-stone-500 flex items-center gap-1.5">
+                    <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    <span>{bundle.slaCompact}</span>
                   </div>
                 )}
-              </dl>
-
-              <!-- Target -->
-              <div class="py-4 border-b border-dashed border-line">
-                <div class="text-xs text-muted leading-relaxed">
-                  <span class="font-semibold text-ink">Cocok untuk:</span> {bundle.targetCompact || bundle.target}
-                </div>
-                {bundle.contextStory && (
-                  <p class="mt-2 text-xs text-muted italic leading-relaxed">
-                    {bundle.contextStory}
-                  </p>
-                )}
               </div>
 
-              <!-- Modules -->
-              <div class="py-4">
-                <div class="font-mono text-[11px] uppercase tracking-wider text-muted mb-2.5 flex items-center justify-between">
-                  <span>Cakupan Modul</span>
-                  <a href="/catalog" class="text-stamp hover:underline underline-offset-4 normal-case tracking-normal font-sans font-medium">
-                    Detail &rarr;
+              <!-- "Cocok untuk": 1 baris singkat informatif -->
+              <div class="mt-4 py-2 px-3 rounded-lg bg-stone-50 border border-stone-200/50 text-xs text-stone-600 truncate">
+                <span class="font-bold text-stone-800">Cocok:</span> {bundle.targetCompact || bundle.target}
+              </div>
+
+              {bundle.contextStory && (
+                <p class="mt-2 text-xs text-stone-500 italic leading-relaxed">
+                  {bundle.contextStory}
+                </p>
+              )}
+
+              <!-- Highlight Modul Kunci: 3 ringkas dengan link detail (mengurangi clutter) -->
+              <div class="mt-4 pt-3 border-t border-stone-100">
+                <div class="text-[11px] font-semibold text-stone-500 mb-2 flex items-center justify-between">
+                  <span>Modul Utama:</span>
+                  <a href="/catalog" class="text-primary-900 hover:text-accent-600 text-[11px] font-medium transition-colors">
+                    Lihat detail &rarr;
                   </a>
                 </div>
-                <ul class="space-y-1.5 text-xs text-ink">
+                <div class="flex flex-wrap gap-1.5">
                   {bundle.modulesIncluded.slice(0, 3).map((mod) => (
-                    <li class="flex items-start gap-2">
-                      <span class="font-mono text-muted select-none">&ndash;</span>
-                      <span>{mod}</span>
-                    </li>
+                    <span class="inline-flex items-center text-[11px] bg-primary-50 text-primary-900 font-medium px-2 py-0.5 rounded-md border border-primary-100/70">
+                      {mod}
+                    </span>
                   ))}
                   {bundle.modulesIncluded.length > 3 && (
-                    <li class="font-mono text-[11px] text-muted pt-0.5">
-                      + {bundle.modulesIncluded.length - 3} modul lainnya
-                    </li>
+                    <span class="inline-flex items-center text-[10px] text-stone-400 font-medium px-1.5 py-0.5">
+                      +{bundle.modulesIncluded.length - 3} lainnya
+                    </span>
                   )}
-                </ul>
+                </div>
               </div>
             </div>
 
             <!-- CTA -->
-            <div class="pt-4 border-t border-dashed border-line">
+            <div class="mt-6 pt-5 border-t border-stone-100">
               <a
-                href={`https://wa.me/628159988995?text=${encodeURIComponent(`Halo Faiq, saya tertarik konsultasi untuk ${bundle.name}.`)}`}
+                href={`https://wa.me/628159988995?text=${encodeURIComponent(`Halo Akordium Lab, saya tertarik untuk konsultasi implementasi ${bundle.name}. Mohon info jadwal review kebutuhan.`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 class:list={[
-                  "w-full py-3 px-4 rounded-[3px] text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors text-center",
+                  "w-full py-2.5 px-4 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all text-center",
                   isPopular
-                    ? "bg-stamp text-surface hover:bg-stamp/90"
-                    : "border border-ink text-ink hover:bg-ink hover:text-surface"
+                    ? "bg-accent-600 hover:bg-accent-700 text-white shadow-sm hover:shadow-md hover:shadow-accent-500/20"
+                    : "bg-primary-950 hover:bg-primary-900 text-white hover:text-white"
                 ]}
               >
                 Pilih Paket Ini &rarr;
               </a>
+              <p class="text-center text-[10px] text-stone-400 mt-2 font-medium">
+                100% Hak Milik · Zero SaaS Tax
+              </p>
             </div>
-          </article>
+          </div>
         );
       })}
     </div>
 
-    <!-- Flexible Budget Callout (Nota footer style) -->
-    <div class="mt-10 p-6 sm:p-8 rounded-[4px] bg-surface border border-dashed border-line">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div class="max-w-[62ch]">
-          <div class="font-mono text-[11px] uppercase tracking-widest text-muted mb-1.5">
-            Penyesuaian Cakupan
-          </div>
-          <h4 class="font-display text-lg sm:text-xl font-semibold text-ink">
-            Punya anggaran tertentu atau ingin mulai dari fitur prioritas?
-          </h4>
-          <p class="text-sm text-muted mt-1.5 leading-relaxed">
-            Paket di atas adalah acuan standar. Cakupan modul bisa disesuaikan atau dikerjakan bertahap agar pas dengan anggaran dan kesiapan tim Anda.
-          </p>
-        </div>
-        <div class="shrink-0">
-          <a
-            href="https://wa.me/628159988995?text=Halo%20Faiq%2C%20saya%20ingin%20konsultasi%20penyesuaian%20fitur%20dan%20budget%20sistem%20operasional."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center justify-center px-5 py-3 rounded-[3px] bg-stamp text-surface text-xs font-semibold hover:bg-stamp/90 transition-colors"
-          >
-            Diskusikan via WhatsApp &rarr;
-          </a>
-        </div>
+    <!-- Flexible Budget / Phased Rollout Callout with Micro Pulse Effect -->
+    <div class="mt-10 p-6 sm:p-7 rounded-2xl bg-white border border-accent-200/90 text-center max-w-3xl mx-auto shadow-sm relative overflow-hidden">
+      <!-- Top subtle warm glow line -->
+      <div class="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-accent-400 via-accent-500 to-accent-600"></div>
+
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-50 text-accent-700 text-xs font-bold font-mono tracking-wide mb-3 border border-accent-200 shadow-2xs">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-accent-600"></span>
+        </span>
+        <span>Investasi Fleksibel &amp; Bisa Disesuaikan</span>
+      </div>
+      <h4 class="text-base sm:text-lg font-bold text-stone-900">
+        Punya anggaran tertentu atau ingin mulai dari fitur prioritas?
+      </h4>
+      <p class="text-xs sm:text-sm text-stone-600 mt-2 leading-relaxed max-w-2xl mx-auto">
+        Paket di atas adalah acuan implementasi standar. Kami sangat terbuka menyesuaikan cakupan modul (scope) atau membagi pengerjaan secara bertahap agar pas dengan anggaran dan kesiapan tim Anda.
+      </p>
+      <div class="mt-4 pt-1">
+        <a
+          href="https://wa.me/628159988995?text=Halo%20Akordium%20Lab%2C%20saya%20tertarik%20dengan%20sistem%20operasional%20tetapi%20ingin%20konsultasi%20penyesuaian%20scope%20fitur%20dan%20budget."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent-600 hover:bg-accent-700 text-white text-xs font-bold transition-all shadow-md shadow-accent-600/20 active:scale-95"
+        >
+          <span>Diskusikan Penyesuaian Anggaran via WhatsApp &rarr;</span>
+        </a>
       </div>
     </div>
 
-    <!-- Extended Catalog Link -->
-    <div class="mt-6 pt-6 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-muted">
-      <p>
-        Butuh sistem multi-cabang (Paket D) atau kebutuhan khusus skala perusahaan (Paket E)?
-      </p>
-      <div class="flex items-center gap-5 shrink-0 font-mono">
-        <a href="/catalog#paket-a-e" class="text-stamp hover:underline underline-offset-4 font-medium">
-          Buka Katalog Lengkap &rarr;
-        </a>
-        <a href="#modules" class="text-ink hover:text-stamp transition-colors">
-          Modul Terpisah &darr;
-        </a>
+    <!-- Catalog & Extended Options Callout: Restructured & Proportionate -->
+    <div class="mt-8 p-6 sm:p-8 rounded-2xl bg-white border border-stone-200/90 shadow-sm">
+      <div class="grid lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8 flex items-start sm:items-center gap-4">
+          <div class="w-11 h-11 rounded-xl bg-primary-50 text-primary-900 border border-primary-200 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-primary-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+            </svg>
+          </div>
+          <div>
+            <h4 class="text-sm sm:text-base font-bold text-stone-900 leading-snug">
+              Butuh Paket D (Multi-Cabang), Paket E (ERP Custom), atau Integrasi AI MCP?
+            </h4>
+            <p class="text-xs text-stone-500 mt-1 leading-relaxed">
+              Buka katalog interaktif untuk simulasi rincian teknis seluruh tingkatan paket A–E dan opsi kustomisasi skala besar.
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col sm:items-center lg:items-end gap-2.5 shrink-0">
+          <a
+            href="/catalog#paket-a-e"
+            class="w-full sm:w-auto lg:w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-primary-950 hover:bg-primary-900 text-white text-xs font-bold transition-all shadow-sm text-center"
+          >
+            <span>Buka Katalog Lengkap</span>
+            <svg class="w-3.5 h-3.5 text-accent-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
+          <a
+            href="#modules"
+            class="text-center text-xs font-semibold text-stone-500 hover:text-primary-900 transition-colors py-1"
+          >
+            atau eksplor Modul À La Carte &darr;
+          </a>
+        </div>
       </div>
     </div>
   </div>
