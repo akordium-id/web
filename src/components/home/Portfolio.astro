@@ -2,51 +2,43 @@
 import { portfolioItems } from '../../data/portfolio';
 ---
 
-<section id="works" class="py-20 lg:py-28 bg-white border-b border-stone-200/80 scroll-mt-16">
+<section id="works" class="py-24 md:py-32 bg-surface border-b border-line scroll-mt-16">
   <div id="portfolio" class="scroll-mt-16"></div>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    
+  <div class="max-w-[1120px] mx-auto px-6 sm:px-8">
+
     <!-- Section Header -->
-    <div class="max-w-3xl mx-auto text-center mb-16 lg:mb-20">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono font-semibold text-primary-900 bg-primary-50 border border-primary-200/80 mb-4 shadow-2xs">
-        Production Systems & Dogfooding
+    <div class="mb-14 max-w-[62ch]">
+      <div class="font-mono text-xs uppercase tracking-widest text-muted mb-3">
+        Sistem yang Sudah Jalan
       </div>
-      <h2 class="font-sans text-3xl sm:text-4xl lg:text-5xl font-extrabold text-stone-900 tracking-tight leading-tight">
-        Bukti Rekayasa <br class="hidden sm:inline" />pada Sistem Nyata
+      <h2 class="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-ink tracking-[-0.02em] leading-[1.1]">
+        Dipakai setiap hari di lapangan.
       </h2>
-      <p class="mt-4 text-base sm:text-lg text-stone-600 leading-relaxed">
-        Kami menguji standar engineering kami pada sistem dengan beban riil: dari infrastruktur telemetri 10.000+ perangkat hingga produk perangkat lunak yang kami gunakan sendiri setiap hari.
+      <p class="mt-4 text-base text-muted leading-relaxed">
+        Bukan prototipe. Sistem di bawah ini menangani inspeksi lapangan, pelacakan 10.000+ kendaraan, hingga portal revisi yang kami pakai sendiri di setiap proyek.
       </p>
     </div>
 
-    <!-- Projects List: Appledore-Style Showcase Cards -->
-    <div class="space-y-16 lg:space-y-20">
+    <!-- Projects List -->
+    <div class="space-y-10">
       {portfolioItems.map((item, idx) => (
-        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-white border border-primary-100 rounded-3xl p-6 sm:p-8 lg:p-10 hover:border-primary-300 shadow-sm hover:shadow-xl hover:shadow-primary-100/40 transition-all duration-300">
-          
-          <!-- Mockup Window in Warm Light Mode (7 cols on lg, alternates order) -->
+        <article class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start bg-paper border border-line rounded-[4px] p-6 sm:p-8">
+
+          <!-- Left/Right Visual Frame (7 cols) -->
           <div class={`lg:col-span-7 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
-            <div class="rounded-2xl border border-stone-200/90 bg-white shadow-xl shadow-stone-200/50 overflow-hidden text-stone-800 transition-all duration-300">
-              <!-- Window Chrome Bar -->
-              <div class="flex items-center justify-between px-4 py-3 bg-stone-100/90 border-b border-stone-200/80">
-                <div class="flex items-center gap-2">
-                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                  <span class="ml-2 font-mono text-[11px] text-stone-600 font-medium">{item.id}.akordium.id</span>
-                </div>
-                <span class="font-mono text-[10px] text-stone-700 bg-white px-2 py-0.5 rounded border border-stone-200 shadow-2xs">
-                  {item.badge}
-                </span>
+            <div class="bg-surface border border-line rounded-[4px] overflow-hidden">
+              <!-- Ledger Window Header -->
+              <div class="flex items-center justify-between gap-4 px-4 py-2.5 bg-paper/70 border-b border-line font-mono text-[11px] text-muted">
+                <span>{item.id}.akordium.id</span>
+                <span class="uppercase tracking-wider text-ink font-medium">{item.badge}</span>
               </div>
 
-              <!-- Window Inner Content: real screenshot when available, HTML mockup as fallback -->
               {item.image ? (
                 <a
                   href={item.liveUrl ?? '#works'}
                   target={item.liveUrl ? '_blank' : undefined}
                   rel={item.liveUrl ? 'noopener noreferrer' : undefined}
-                  class="block group/img"
+                  class="block"
                 >
                   <img
                     src={item.image}
@@ -55,132 +47,97 @@ import { portfolioItems } from '../../data/portfolio';
                     height="613"
                     loading="lazy"
                     decoding="async"
-                    class="w-full aspect-[1366/613] object-cover object-top transition-transform duration-500 group-hover/img:scale-[1.02]"
+                    class="w-full aspect-[1366/613] object-cover object-top block"
                   />
                 </a>
               ) : (
-              <div class="p-5 sm:p-6 space-y-4 font-mono text-xs bg-[#fafaf8] text-stone-800">
-                
-                {item.id === 'mis-apar' && (
-                  <div class="space-y-3">
-                    <div class="flex items-center justify-between text-[11px] pb-2 border-b border-stone-200">
-                      <span class="text-stone-900 font-bold">Field Inspection & Audit Engine</span>
-                      <span class="text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/80">100% Audit Ready</span>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2.5">
-                      <div class="bg-white p-3 rounded-xl border border-stone-200/80 shadow-2xs">
-                        <div class="text-[10px] uppercase font-semibold text-stone-500">Tekanan Tabung</div>
-                        <div class="text-sm font-bold text-emerald-600 mt-0.5">Optimal (Normal)</div>
-                        <div class="text-[10px] text-stone-500 mt-1">Barcode QR Terverifikasi</div>
-                      </div>
-                      <div class="bg-white p-3 rounded-xl border border-stone-200/80 shadow-2xs">
-                        <div class="text-[10px] uppercase font-semibold text-stone-500">Jadwal Uji Rutin</div>
-                        <div class="text-sm font-bold text-stone-900 mt-0.5">Auto-Schedule</div>
-                        <div class="text-[10px] text-stone-500 mt-1">Notifikasi WhatsApp terjadwal</div>
-                      </div>
-                    </div>
-                    <div class="p-2.5 bg-stone-100/90 rounded-lg border border-stone-200/80 text-[11px] flex items-center justify-between text-stone-600">
-                      <span>Stack: Go + PostgreSQL + Tailwind</span>
-                      <span class="text-emerald-700 font-semibold">0.4s response latency</span>
-                    </div>
+                <div class="p-6 space-y-4 font-mono text-xs bg-surface text-ink">
+                  <div class="flex items-center justify-between gap-2 pb-3 border-b border-dashed border-line">
+                    <span class="font-semibold text-ink">Portal revisi untuk klien, tanpa perlu akun</span>
+                    <span class="text-[10px] uppercase tracking-wider text-stamp border border-stamp/40 px-2 py-0.5 rounded-[2px] shrink-0">
+                      Aktif
+                    </span>
                   </div>
-                )}
-
-                {item.id === 'orin-gps' && (
-                  <div class="space-y-3">
-                    <div class="flex items-center justify-between text-[11px] pb-2 border-b border-stone-200">
-                      <span class="text-stone-900 font-bold">IoT Fleet Telemetry Stream</span>
-                      <span class="flex items-center gap-1.5 text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/80">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                        10.420 Perangkat Online
+                  <div class="p-4 bg-paper border border-line rounded-[3px] space-y-2">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="font-sans font-semibold text-ink">Revisi Desain &amp; Catatan Tahap</span>
+                      <span class="text-[10px] uppercase tracking-wider text-ink border border-line bg-surface px-2 py-0.5 rounded-[2px]">
+                        Disetujui
                       </span>
                     </div>
-                    <div class="bg-white p-3.5 rounded-xl border border-stone-200/80 shadow-2xs space-y-2">
-                      <div class="flex justify-between text-xs">
-                        <span class="text-stone-500 font-medium">Paket Masuk / Menit</span>
-                        <span class="text-stone-900 font-bold">72.400 packet/min</span>
-                      </div>
-                      <div class="w-full bg-stone-100 border border-stone-200 h-2.5 rounded-full overflow-hidden">
-                        <div class="bg-emerald-500 h-full rounded-full w-[96%]"></div>
-                      </div>
-                      <div class="flex justify-between text-[10px] text-stone-500 pt-1">
-                        <span>Buffer Health: 99.9%</span>
-                        <span class="text-emerald-700 font-bold">Latency: &lt;100ms</span>
-                      </div>
-                    </div>
-                    <div class="p-2.5 bg-stone-100/90 rounded-lg border border-stone-200/80 text-[11px] flex items-center justify-between text-stone-600">
-                      <span>TimescaleDB Hypertables + Go Fiber</span>
-                      <span class="text-stone-600 font-medium">3TB/Bulan compressed</span>
-                    </div>
+                    <p class="font-sans text-xs text-muted leading-relaxed">
+                      Klien cukup membuka tautan khusus untuk memberi catatan revisi dan melihat progres pengerjaan, tanpa perlu membuat akun atau mencari screenshot di grup chat.
+                    </p>
                   </div>
-                )}
-
-                {item.id === 'katauser' && (
-                  <div class="space-y-3">
-                    <div class="flex items-center justify-between text-[11px] pb-2 border-b border-stone-200">
-                      <span class="text-stone-900 font-bold">Token-Gated Client Board</span>
-                      <span class="text-accent-700 font-semibold bg-accent-50 px-2 py-0.5 rounded border border-accent-200/80">Dogfooded at Akordium</span>
-                    </div>
-                    <div class="bg-white p-3.5 rounded-xl border border-stone-200/80 shadow-2xs space-y-2 text-left">
-                      <div class="flex items-center justify-between text-xs">
-                        <span class="font-semibold text-stone-900">Revisi Desain & Feedback Milestone</span>
-                        <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">Disetujui</span>
-                      </div>
-                      <p class="text-[11px] text-stone-600 font-sans leading-relaxed">
-                        Klien non-teknis menitipkan catatan revisi dengan token aman langsung di antarmuka tanpa perlu registrasi akun berbelit.
-                      </p>
-                    </div>
-                    <div class="p-2.5 bg-stone-100/90 rounded-lg border border-stone-200/80 text-[11px] flex items-center justify-between text-stone-600">
-                      <span>Laravel 13 + Livewire + Flux UI Pro</span>
-                      <span class="text-emerald-700 font-semibold">Zero WA friction</span>
-                    </div>
+                  <div class="flex items-center justify-between text-[11px] text-muted pt-1">
+                    <span>Laravel + Livewire Flux</span>
+                    <span>Kami pakai sendiri di setiap proyek</span>
                   </div>
-                )}
-
-              </div>
+                </div>
               )}
             </div>
+
+            {item.contextPhoto && (
+              <figure class="mt-4 flex items-center gap-4 p-3 bg-surface border border-line rounded-[4px]">
+                <div class="w-20 h-14 shrink-0 bg-paper border border-line/60 rounded-[2px] overflow-hidden">
+                  <img
+                    src={item.contextPhoto}
+                    alt={`Dokumentasi lapangan ${item.titleId}`}
+                    width="160"
+                    height="112"
+                    loading="lazy"
+                    decoding="async"
+                    class="w-full h-full object-cover grayscale contrast-[1.06] mix-blend-multiply"
+                  />
+                </div>
+                <figcaption class="font-mono text-[11px] text-muted leading-snug">
+                  Dokumentasi penggunaan sistem inspeksi di lapangan.
+                </figcaption>
+              </figure>
+            )}
           </div>
 
-          <!-- Description & Narrative (5 cols on lg) -->
+          <!-- Narrative & Metrics (5 cols) -->
           <div class={`lg:col-span-5 space-y-5 ${idx % 2 === 1 ? 'lg:order-1' : ''}`}>
             <div>
-              <span class="text-xs font-mono font-bold text-accent-700 uppercase tracking-wider">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-muted mb-1.5">
                 {item.badge}
-              </span>
-              <h3 class="font-sans text-2xl sm:text-3xl font-bold text-stone-900 tracking-tight mt-1">
+              </div>
+              <h3 class="font-display text-2xl font-semibold text-ink tracking-tight leading-snug">
                 {item.titleId}
               </h3>
             </div>
 
-            <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+            <p class="text-sm sm:text-base text-muted leading-relaxed">
               {item.descriptionId}
             </p>
 
-            <!-- Highlight Callout with Akordium Navy subtle accent -->
-            <div class="p-4 rounded-xl bg-primary-50/70 border border-primary-200/70 text-xs text-primary-950 leading-snug">
-              <span class="font-bold text-primary-900">Nilai Rekayasa:</span> {item.highlight}
+            <div class="border-l-2 border-stamp pl-3.5 text-xs text-ink leading-relaxed">
+              <span class="font-mono uppercase tracking-wider text-muted block text-[10px] mb-0.5">
+                Catatan Teknis
+              </span>
+              {item.highlight}
             </div>
 
-            <!-- Metrics Grid -->
-            <div class="grid grid-cols-2 gap-3 pt-3 border-t border-stone-200/80">
+            <!-- Metrics Ledger -->
+            <dl class="py-3 border-t border-b border-dashed border-line grid grid-cols-2 gap-4">
               {item.metrics.slice(0, 2).map((metric) => (
                 <div>
-                  <div class="font-mono text-base sm:text-lg font-extrabold text-primary-950 tracking-tight">
-                    {metric.value}
-                  </div>
-                  <div class="text-[11px] text-stone-500 font-medium leading-tight mt-0.5">
+                  <dt class="font-mono text-[11px] text-muted leading-tight">
                     {metric.label}
-                  </div>
+                  </dt>
+                  <dd class="font-mono text-lg font-semibold text-ink tabular-nums mt-0.5">
+                    {metric.value}
+                  </dd>
                 </div>
               ))}
-            </div>
+            </dl>
 
-            <!-- Tech Stack & Links -->
-            <div class="pt-2 flex flex-wrap items-center justify-between gap-4">
+            <!-- Tech Stack & Link -->
+            <div class="flex flex-wrap items-center justify-between gap-4">
               <div class="flex flex-wrap gap-1.5">
                 {item.techStack.map((tech) => (
-                  <span class="px-2.5 py-0.5 rounded bg-primary-50/60 border border-primary-200/70 text-[11px] font-mono text-primary-900 font-medium">
+                  <span class="px-2 py-0.5 rounded-[2px] bg-surface border border-line text-[11px] font-mono text-muted">
                     {tech}
                   </span>
                 ))}
@@ -191,19 +148,15 @@ import { portfolioItems } from '../../data/portfolio';
                   href={item.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1 text-xs font-bold text-primary-800 hover:text-accent-600 transition-colors"
+                  class="text-xs font-semibold text-stamp hover:underline underline-offset-4"
                 >
-                  <span>Buka Sistem</span>
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                  </svg>
+                  Buka Sistem &rarr;
                 </a>
               )}
             </div>
-
           </div>
 
-        </div>
+        </article>
       ))}
     </div>
 

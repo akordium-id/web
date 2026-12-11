@@ -1,203 +1,77 @@
 ---
+const whatsappHeroUrl =
+  "https://wa.me/628159988995?text=" +
+  encodeURIComponent(
+    "Halo Faiq, saya ingin diskusi sistem operasional untuk usaha saya."
+  );
 ---
 
-<section class="relative bg-linear-to-b from-primary-50/60 via-white to-stone-50/40 pt-28 pb-16 lg:pt-36 lg:pb-24 border-b border-stone-200/80 overflow-hidden">
-  <!-- Subtle technical grid background -->
-  <div class="absolute inset-0 bg-[linear-gradient(to_right,#e1ebfa_1px,transparent_1px),linear-gradient(to_bottom,#e1ebfa_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-40 pointer-events-none"></div>
+<section class="bg-paper border-b border-line py-24 lg:py-32">
+  <div class="max-w-[1120px] mx-auto px-6 sm:px-8">
+    <div class="grid lg:grid-cols-12 gap-12 lg:gap-12 items-start">
 
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-
-      <!-- Left Column: Studio Pitch (7 cols on lg) -->
+      <!-- Left Column: Editorial Pitch (7 cols) -->
       <div class="lg:col-span-7 space-y-6">
-        <!-- Badge row -->
-        <div class="flex flex-wrap items-center gap-2.5">
-          <a
-            href="https://tools.akordium.id"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold text-accent-700 bg-accent-50/90 hover:bg-accent-100/90 border border-accent-200/80 shadow-2xs transition-all hover:scale-[1.02]"
-          >
-            <span class="px-1.5 py-0.2 bg-accent-600 text-white text-[10px] font-bold rounded uppercase tracking-wide">
-              Baru
-            </span>
-            <span>Cek Kesiapan Digital Bisnis Anda (Gratis) &rarr;</span>
-          </a>
-          <div class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium text-stone-600 bg-stone-100/80 border border-stone-200">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-            Studio rekayasa · Surabaya &amp; Remote
-          </div>
+        <div class="flex flex-wrap items-center gap-3 text-xs font-mono uppercase tracking-wider text-muted">
+          <span>Usaha Anda jalan, catatannya ikut rapi.</span>
+          <span aria-hidden="true" class="text-line">&middot;</span>
+          <span class="text-ink font-medium">100% Hak Milik &middot; Tanpa Langganan Bulanan</span>
         </div>
 
-        <!-- Main Headline -->
-        <h1 class="font-sans text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-stone-900 leading-[1.08] tracking-tight">
-          Dari proses manual ke sistem digital yang <span class="text-accent-600">terstruktur</span>.
+        <h1 class="font-display font-semibold text-ink text-[clamp(2.75rem,6vw,5rem)] leading-[1.05] tracking-[-0.025em]">
+          Stok cocok. Nota rapi. Laporan jadi sendiri.
         </h1>
 
-        <!-- Subheadline — lebih conversational & tidak generik -->
-        <p class="text-base sm:text-lg text-stone-600 leading-relaxed max-w-2xl">
-          Kalau operasional masih jalan pakai spreadsheet dan grup WhatsApp, kami siap bantu rapi-kan. Sistemnya dibangun cepat, <strong class="text-primary-950 font-semibold">100% hak milik Anda</strong>, tanpa biaya langganan bulanan per-user.
+        <p class="text-base sm:text-lg text-muted leading-relaxed max-w-[62ch]">
+          Kami membuat sistem operasional untuk laundry, bengkel, klinik, dan toko di Surabaya. Kode dan database jadi milik Anda, tanpa langganan bulanan. Paket paling ringan selesai dalam 4–7 hari kerja.
         </p>
 
-        <!-- CTAs with signature Akordium Vibrant Orange and Navy -->
-        <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+        <!-- Actions: Primary Stamp CTA + Secondary Text Link -->
+        <div class="pt-2 flex flex-wrap items-center gap-x-6 gap-y-4">
           <a
-            href="#contact"
-            class="btn-primary gap-2.5 px-7 py-3.5 text-sm shadow-lg shadow-accent-500/20 hover:shadow-xl hover:shadow-accent-500/30 active:scale-[0.98]"
+            href={whatsappHeroUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center px-6 py-3.5 rounded-[3px] bg-stamp text-surface text-sm font-semibold hover:bg-stamp/90 transition-colors"
           >
-            <span>Jadwalkan Konsultasi Teknis</span>
-            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
+            Chat Faiq di WhatsApp &rarr;
           </a>
+
           <a
             href="#works"
-            class="btn-secondary gap-2 px-7 py-3.5 text-sm group"
+            class="inline-flex items-center gap-1.5 text-sm font-semibold text-stamp underline underline-offset-4 decoration-stamp/50 hover:decoration-stamp transition-colors"
           >
-            <svg class="w-4 h-4 text-stone-500 group-hover:text-primary-900 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-            </svg>
-            <span>Eksplor Portofolio</span>
+            Lihat sistem yang sudah jalan &darr;
           </a>
         </div>
 
-        <!-- Trust Signals Checklist -->
-        <div class="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-stone-700 font-medium">
-          <span class="inline-flex items-center gap-1.5">
-            <svg class="w-4 h-4 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
-            </svg>
-            100% Kode &amp; Database Milik Anda
-          </span>
-          <span class="inline-flex items-center gap-1.5">
-            <svg class="w-4 h-4 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
-            </svg>
-            Selesai Cepat (3–7 Hari Kerja)
-          </span>
-          <span class="inline-flex items-center gap-1.5">
-            <svg class="w-4 h-4 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
-            </svg>
-            Diskusi Langsung dengan Engineer
-          </span>
-          <span class="inline-flex items-center gap-1.5">
-            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
-            </svg>
-            Dipercaya 3+ bisnis aktif di Surabaya
-          </span>
-        </div>
+        <!-- Trust Line -->
+        <p class="pt-4 border-t border-line text-sm text-muted leading-relaxed max-w-[62ch]">
+          Dibuat langsung oleh Faiq, engineer yang juga menulis kodenya. Dipakai di <strong class="text-ink font-semibold">EasyDry Laundry</strong>, <strong class="text-ink font-semibold">MIS-APAR</strong>, dan <strong class="text-ink font-semibold">ArabiKids</strong>.
+        </p>
       </div>
 
-      <!-- Right Column: Business Operations Dashboard Showcase (5 cols on lg) - Warm Light Mode -->
+      <!-- Right Column: Real EasyDry Screenshot (5 cols) -->
       <div class="lg:col-span-5">
-        <div class="rounded-2xl border border-stone-200/90 bg-white shadow-2xl shadow-stone-300/40 overflow-hidden text-stone-800 transition-all duration-300">
-          <!-- Window Title Bar -->
-          <div class="flex items-center justify-between px-4 py-3 bg-stone-100/90 border-b border-stone-200/80">
-            <div class="flex items-center gap-2">
-              <span class="w-3 h-3 rounded-full bg-rose-400 inline-block"></span>
-              <span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>
-              <span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span>
-              <span class="ml-2 font-mono text-[11px] text-stone-600 font-medium">app.akordium.id</span>
-            </div>
-            <div class="flex items-center gap-1.5 text-[11px] font-mono text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2.5 py-0.5 rounded font-semibold">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span>Sistem Operasional Aktif</span>
-            </div>
+        <figure class="bg-surface border border-line rounded-[4px] overflow-hidden">
+          <div class="flex items-center justify-between px-4 py-2.5 border-b border-line bg-paper/60 font-mono text-[11px] text-muted">
+            <span>easydry.akordium.id</span>
+            <span class="uppercase tracking-wider">Produksi</span>
           </div>
-
-          <!-- Window Body: Business Operational Dashboard UI in Warm Light Mode -->
-          <div class="p-5 space-y-4 bg-[#fafaf8] text-stone-900">
-            
-            <!-- Quick Business Stats Cards -->
-            <div class="grid grid-cols-3 gap-2.5">
-              <div class="p-3 rounded-xl bg-white border border-stone-200/80 shadow-2xs">
-                <div class="text-[10px] font-mono text-stone-500 uppercase font-semibold">Omset Hari Ini</div>
-                <div class="text-sm sm:text-base font-extrabold text-stone-900 mt-0.5 font-sans">Rp 14,8jt</div>
-                <div class="text-[10px] text-emerald-600 font-mono mt-0.5 font-bold">↑ 14.2% vs kemarin</div>
-              </div>
-              <div class="p-3 rounded-xl bg-white border border-stone-200/80 shadow-2xs">
-                <div class="text-[10px] font-mono text-stone-500 uppercase font-semibold">Akurasi Stok</div>
-                <div class="text-sm sm:text-base font-extrabold text-emerald-600 mt-0.5 font-sans">99.8%</div>
-                <div class="text-[10px] text-stone-500 font-mono mt-0.5">0 selisih fisik</div>
-              </div>
-              <div class="p-3 rounded-xl bg-white border border-stone-200/80 shadow-2xs">
-                <div class="text-[10px] font-mono text-stone-500 uppercase font-semibold">Status Invoice</div>
-                <div class="text-sm sm:text-base font-extrabold text-stone-900 mt-0.5 font-sans">18 Lunas</div>
-                <div class="text-[10px] text-accent-700 font-mono mt-0.5 font-bold">Tercatat rapi</div>
-              </div>
-            </div>
-
-            <!-- Live Automated Activity Feed -->
-            <div class="space-y-2">
-              <div class="text-[10px] uppercase font-mono font-bold tracking-wider text-stone-500 pb-1 border-b border-stone-200 flex justify-between items-center">
-                <span>Alur Kerja Otomatis (Live)</span>
-                <span class="text-emerald-700 font-semibold font-mono text-[10px]">Real-time</span>
-              </div>
-
-              <!-- Activity 1: Stock Inflow -->
-              <div class="flex items-center justify-between p-2.5 rounded-lg bg-white border border-stone-200/80 shadow-2xs">
-                <div class="flex items-center gap-2.5">
-                  <div class="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center shrink-0">
-                    <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-                    </svg>
-                  </div>
-                  <div>
-                    <div class="font-sans font-semibold text-xs text-stone-900">Stok Masuk: 120 Unit Produk</div>
-                    <div class="text-[10px] font-mono text-stone-500">Admin Gudang · Otomatis update aset</div>
-                  </div>
-                </div>
-                <span class="text-[10px] font-mono text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/80">Tersimpan</span>
-              </div>
-
-              <!-- Activity 2: Automated Invoice -->
-              <div class="flex items-center justify-between p-2.5 rounded-lg bg-white border border-stone-200/80 shadow-2xs">
-                <div class="flex items-center gap-2.5">
-                  <div class="w-7 h-7 rounded-lg bg-accent-50 border border-accent-200 text-accent-600 flex items-center justify-center shrink-0">
-                    <svg class="w-3.5 h-3.5 text-accent-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <div class="font-sans font-semibold text-xs text-stone-900">Invoice #INV-2841 Terbit</div>
-                    <div class="text-[10px] font-mono text-stone-500">Notifikasi PDF WhatsApp terkirim ke pelanggan</div>
-                  </div>
-                </div>
-                <span class="text-[10px] font-mono text-accent-700 font-bold bg-accent-50 px-2 py-0.5 rounded border border-accent-200/80">Terkirim</span>
-              </div>
-
-              <!-- Activity 3: Stock Warning Alert -->
-              <div class="flex items-center justify-between p-2.5 rounded-lg bg-white border border-stone-200/80 shadow-2xs">
-                <div class="flex items-center gap-2.5">
-                  <div class="w-7 h-7 rounded-lg bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center shrink-0">
-                    <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <div class="font-sans font-semibold text-xs text-stone-900">Peringatan: Stok SKU-402 Menipis</div>
-                    <div class="text-[10px] font-mono text-stone-500">Tersisa 3 unit di bawah batas aman gudang</div>
-                  </div>
-                </div>
-                <span class="text-[10px] font-mono text-amber-800 font-bold bg-amber-50 px-2 py-0.5 rounded border border-amber-200/80">Peringatan</span>
-              </div>
-            </div>
-
-            <!-- Bottom Handover Strip -->
-            <div class="p-3 bg-stone-100/90 rounded-xl border border-stone-200/80 flex items-center justify-between text-[11px] font-mono text-stone-600">
-              <div class="flex items-center gap-2">
-                <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                </svg>
-                <span>Tanpa Spreadsheet Berceceran</span>
-              </div>
-              <span class="text-primary-900 font-bold">100% Hak Milik Klien</span>
-            </div>
-
-          </div>
-        </div>
+          <img
+            src="/images/easydry-laundry-demo.png"
+            alt="Layar kasir EasyDry Laundry"
+            width="1366"
+            height="768"
+            loading="eager"
+            decoding="async"
+            class="w-full h-auto block border-b border-line"
+          />
+          <figcaption class="px-4 py-3 font-mono text-xs text-muted flex items-center justify-between gap-4">
+            <span>Layar kasir EasyDry, dipakai tiap hari</span>
+            <span class="text-ink font-medium shrink-0">Surabaya</span>
+          </figcaption>
+        </figure>
       </div>
 
     </div>

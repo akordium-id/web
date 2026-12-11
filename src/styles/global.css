@@ -1,13 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Sora", "Inter", system-ui, sans-serif;
-  --font-body: "Manrope", "Inter", system-ui, sans-serif;
+  --font-display: "Fraunces", serif;
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Code", monospace;
+
+  /* Nota & Buku Stok palette */
+  --color-paper: #F4EFE6;
+  --color-surface: #FBF8F2;
+  --color-ink: #1B1A17;
+  --color-muted: #6B655A;
+  --color-line: #D9D1C0;
+  --color-stamp: #C2362B;
 
   /* Layout dimensions */
   --nav-height: 72px;
 
-  /* Akordium Navy brand palette */
+  /* Akordium Navy brand palette (kept for subpages compatibility) */
   --color-primary-50: #f0f4fd;
   --color-primary-100: #e1ebfa;
   --color-primary-200: #c7daf7;
@@ -20,7 +30,7 @@
   --color-primary-900: #122450;
   --color-primary-950: #0a142e;
 
-  /* Akordium Vibrant Orange accent palette */
+  /* Akordium Vibrant Orange accent palette (kept for subpages compatibility) */
   --color-accent-50: #fff7ed;
   --color-accent-100: #ffedd5;
   --color-accent-200: #fed7aa;
@@ -33,22 +43,8 @@
   --color-accent-900: #7c2d12;
   --color-accent-950: #431407;
 
-  /* Custom font mono - IBM Plex Mono (engineering identity) */
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', monospace;
-
   /* Warm background token */
-  --color-warm-bg: #fafaf8;
-}
-
-/* Font pair switcher: `modern` (default) and `editorial` */
-body[data-font-pair="modern"] {
-  --font-sans: "Sora", "Inter", system-ui, sans-serif;
-  --font-body: "Manrope", "Inter", system-ui, sans-serif;
-}
-
-body[data-font-pair="editorial"] {
-  --font-sans: "Source Serif 4", "Times New Roman", serif;
-  --font-body: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --color-warm-bg: #F4EFE6;
 }
 
 /* Odoo-inspired smooth scrolling and base */
@@ -58,27 +54,27 @@ html {
 
 /* Utility Classes */
 .section-shell {
-  @apply max-w-7xl mx-auto px-6 py-20 sm:px-8 lg:px-12;
+  @apply max-w-[1120px] mx-auto px-6 py-24 md:py-32 sm:px-8;
 }
 
 .section-heading {
-  @apply font-sans text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-stone-900;
+  @apply font-display text-4xl sm:text-5xl font-semibold tracking-tight text-ink;
 }
 
 .eyebrow {
-  @apply font-sans text-sm sm:text-base font-semibold uppercase tracking-wider text-accent-700;
+  @apply font-mono text-xs font-medium uppercase tracking-widest text-muted;
 }
 
 .btn-primary {
-  @apply inline-flex items-center justify-center px-6 py-3 rounded-lg bg-accent-600 text-white font-semibold hover:bg-accent-700 transition-all duration-200 shadow-sm hover:shadow-md hover:shadow-accent-500/20 active:scale-[0.98];
+  @apply inline-flex items-center justify-center px-6 py-3 rounded-[3px] bg-stamp text-surface font-semibold hover:bg-stamp/90 transition-colors duration-200;
 }
 
 .btn-secondary {
-  @apply inline-flex items-center justify-center px-6 py-3 rounded-lg border-2 border-stone-300 text-stone-700 font-semibold hover:border-primary-900 hover:text-primary-900 transition-all duration-200;
+  @apply inline-flex items-center justify-center px-6 py-3 rounded-[3px] border border-line text-ink font-semibold hover:border-ink transition-colors duration-200;
 }
 
 .surface-card {
-  @apply bg-white border border-stone-200 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-200;
+  @apply bg-surface border border-line rounded-[4px];
 }
 
 /* Window Chrome Utilities for Appledore-style mockups */

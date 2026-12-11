@@ -20,7 +20,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: "mis-apar",
     title: "MIS-APAR: Fire Safety Operations System",
     titleId: "MIS-APAR: Sistem Operasional Keselamatan Kebakaran",
-    badge: "Field Operations & Audit",
+    badge: "Inspeksi lapangan",
     description:
       "Unifies APAR inspections, physical barcode audits, and maintenance scheduling into one unified workflow with zero missed inspections.",
     descriptionId:
@@ -41,7 +41,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: "orin-gps",
     title: "Orin GPS: Real-time Telemetry & Asset Tracking",
     titleId: "Orin GPS: Pelacakan Armada & Telemetri Skala Besar",
-    badge: "High-Concurrency IoT",
+    badge: "Pelacakan 10.000+ kendaraan",
     description:
       "Real-time fleet and asset telemetry for 10,000+ active devices, streaming continuous location data with low latency for industrial operations.",
     descriptionId:
@@ -62,7 +62,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: "katauser",
     title: "Katauser: Client Portal & Feedback System",
     titleId: "Katauser: Client Feedback & Review Management",
-    badge: "In-House Dogfooding SaaS",
+    badge: "Kami pakai sendiri di setiap proyek",
     description:
       "Token-gated client portal for tracking revision feedback and project milestones without messy WhatsApp threads or lost emails.",
     descriptionId:
@@ -70,10 +70,10 @@ export const portfolioItems: PortfolioItem[] = [
     techStack: ["Laravel", "Livewire", "Flux UI Pro", "PostgreSQL"],
     metrics: [
       { label: "Efisiensi Siklus Revisi", value: "3×" },
-      { label: "Zero Account Setup", value: "Token-Gated" },
+      { label: "Tanpa Perlu Akun", value: "Tautan Khusus" },
       { label: "Status Handover", value: "Real-time" },
     ],
     highlight:
-      "Produk in-house Akordium Lab yang digunakan langsung (dogfooding) di setiap proyek klien.",
+      "Produk buatan sendiri yang kami pakai sendiri di setiap proyek klien.",
   },
 ];

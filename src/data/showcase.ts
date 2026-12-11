@@ -56,7 +56,7 @@ export const showcaseShots: ShowcaseShot[] = [
   {
     id: "akordium-page",
     label: "Akordium.id",
-    labelId: "Akordium.id — Situs Studio (Dogfooding)",
+    labelId: "Akordium.id — Kami pakai sendiri di setiap proyek",
     category: "In-House",
     image: "/images/akordium-page.png",
   },
